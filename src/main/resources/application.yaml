@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: smartcommerce-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/smartcommerce
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+jwt:
+  secret: mySuperSecretKeyThatIsAtLeast32CharactersLong123
+  access-token-expiration: 900000       # 15 min
+  refresh-token-expiration: 604800000  # 7 days
